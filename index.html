@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Low Cost Digital Services</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --teal-dark: #0d6e6e;
+      --teal-mid: #148f8f;
+      --teal-light: #1db8a8;
+      --gold: #e8c94b;
+      --gold-light: #f5e07a;
+      --cream: #fdf8e8;
+      --cream-dark: #f7f0cd;
+      --white: #ffffff;
+      --text-dark: #1a3a3a;
+      --shadow: 0 8px 32px rgba(0,0,0,0.18);
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(160deg, var(--teal-dark) 0%, var(--teal-mid) 50%, #0a5050 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    /* Decorative background icons */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 10% 15%, rgba(255,255,255,0.04) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(255,255,255,0.04) 0%, transparent 40%);
+      pointer-events: none;
+    }
+
+    .card {
+      background: linear-gradient(145deg, #0f7a7a 0%, #0d6a6a 60%, #095959 100%);
+      border-radius: 28px;
+      max-width: 480px;
+      width: 100%;
+      padding: 36px 28px 28px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.08) inset;
+      position: relative;
+      overflow: hidden;
+      animation: fadeUp 0.7s ease both;
+    }
+
+    /* subtle wave overlay */
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 220px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.06) 0%, transparent 100%);
+      border-radius: 28px 28px 60% 60% / 0 0 40px 40px;
+      pointer-events: none;
+    }
+
+    /* Decorative corner icons */
+    .corner-icon {
+      position: absolute;
+      width: 52px;
+      height: 52px;
+      opacity: 0.13;
+    }
+    .corner-icon.tl { top: 12px; left: 12px; }
+    .corner-icon.tr { top: 12px; right: 12px; }
+    .corner-icon.bl { bottom: 70px; left: 12px; }
+    .corner-icon.br { bottom: 70px; right: 12px; }
+
+    /* Header */
+    .header { text-align: center; position: relative; z-index: 1; }
+
+    .header h1 {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 900;
+      font-size: clamp(2rem, 7vw, 2.8rem);
+      color: var(--white);
+      line-height: 1.15;
+      letter-spacing: -0.5px;
+      text-shadow: 0 2px 16px rgba(0,0,0,0.25);
+    }
+
+    .divider {
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      border-radius: 2px;
+      margin: 14px auto 10px;
+    }
+
+    .header .tagline {
+      font-size: 1rem;
+      font-weight: 700;
+      color: rgba(255,255,255,0.88);
+      letter-spacing: 0.3px;
+    }
+
+    /* WhatsApp Banner */
+    .whatsapp-banner {
+      background: linear-gradient(90deg, var(--gold) 0%, var(--gold-light) 100%);
+      border-radius: 50px;
+      padding: 13px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 22px 0;
+      box-shadow: 0 4px 20px rgba(232,201,75,0.4);
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      position: relative;
+      z-index: 1;
+    }
+    .whatsapp-banner:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 8px 28px rgba(232,201,75,0.55);
+    }
+    .whatsapp-banner svg { flex-shrink: 0; }
+    .whatsapp-banner span {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--text-dark);
+      letter-spacing: 0.2px;
+    }
+
+    /* Services List */
+    .services { display: flex; flex-direction: column; gap: 14px; position: relative; z-index: 1; }
+
+    .service-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      animation: fadeUp 0.5s ease both;
+    }
+    .service-row:nth-child(1) { animation-delay: 0.05s; }
+    .service-row:nth-child(2) { animation-delay: 0.12s; }
+    .service-row:nth-child(3) { animation-delay: 0.19s; }
+    .service-row:nth-child(4) { animation-delay: 0.26s; }
+    .service-row:nth-child(5) { animation-delay: 0.33s; }
+
+    .service-name {
+      flex: 1;
+      background: rgba(255,255,255,0.97);
+      border-radius: 50px;
+      padding: 13px 18px 13px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+    }
+
+    .service-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+
+    .service-label {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-dark);
+    }
+
+    .service-price {
+      background: var(--cream);
+      border-radius: 50px;
+      padding: 13px 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+      min-width: 110px;
+      justify-content: center;
+    }
+
+    .price-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--teal-mid);
+      flex-shrink: 0;
+    }
+
+    .price-amount {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--text-dark);
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 24px;
+      background: rgba(255,255,255,0.92);
+      border-radius: 14px;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--text-dark);
+    }
+
+    .footer-badges {
+      display: flex;
+      gap: 12px;
+    }
+
+    .badge {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--teal-dark);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+
+  <!-- Corner decorative icons -->
+  <svg class="corner-icon tl" viewBox="0 0 48 48" fill="none"><rect x="6" y="8" width="36" height="32" rx="4" stroke="white" stroke-width="3"/><line x1="12" y1="18" x2="36" y2="18" stroke="white" stroke-width="3"/><line x1="12" y1="24" x2="30" y2="24" stroke="white" stroke-width="3"/><line x1="12" y1="30" x2="26" y2="30" stroke="white" stroke-width="3"/></svg>
+  <svg class="corner-icon tr" viewBox="0 0 48 48" fill="none"><rect x="8" y="6" width="32" height="24" rx="4" stroke="white" stroke-width="3"/><circle cx="28" cy="34" r="8" stroke="white" stroke-width="3"/><path d="M34 40l4 4" stroke="white" stroke-width="3" stroke-linecap="round"/></svg>
+  <svg class="corner-icon bl" viewBox="0 0 48 48" fill="none"><rect x="10" y="6" width="22" height="28" rx="3" stroke="white" stroke-width="3"/><path d="M16 22h10M16 28h7" stroke="white" stroke-width="3" stroke-linecap="round"/><circle cx="34" cy="36" r="6" stroke="white" stroke-width="3"/><path d="M32 36l2 2 4-4" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <svg class="corner-icon br" viewBox="0 0 48 48" fill="none"><rect x="6" y="10" width="36" height="28" rx="4" stroke="white" stroke-width="3"/><circle cx="18" cy="20" r="5" stroke="white" stroke-width="3"/><path d="M10 38c0-8 16-8 16 0" stroke="white" stroke-width="3" stroke-linecap="round"/><line x1="28" y1="20" x2="40" y2="20" stroke="white" stroke-width="3"/><line x1="28" y1="26" x2="38" y2="26" stroke="white" stroke-width="3"/></svg>
+
+  <!-- Header -->
+  <div class="header">
+    <h1>Low Cost Digital<br>Services</h1>
+    <div class="divider"></div>
+    <p class="tagline">Better Service at Lower Price</p>
+  </div>
+
+  <!-- WhatsApp CTA -->
+  <a class="whatsapp-banner" href="https://wa.me/919517591457" target="_blank" rel="noopener">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="#25D366">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+      <path d="M12 0C5.373 0 0 5.373 0 12c0 2.122.553 4.112 1.515 5.845L.057 23.082a.75.75 0 00.92.92l5.265-1.458A11.943 11.943 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.718 9.718 0 01-4.951-1.354l-.355-.213-3.676 1.018 1.018-3.594-.233-.372A9.718 9.718 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/>
+    </svg>
+    <span>WhatsApp: 95175-91457</span>
+  </a>
+
+  <!-- Services -->
+  <div class="services">
+
+    <div class="service-row">
+      <div class="service-name">
+        <div class="service-icon" style="background:#fff3e0;">📋</div>
+        <span class="service-label">SC Certificate Apply</span>
+      </div>
+      <div class="service-price">
+        <div class="price-dot"></div>
+        <span class="price-amount">₹200 /-</span>
+      </div>
+    </div>
+
+    <div class="service-row">
+      <div class="service-name">
+        <div class="service-icon" style="background:#e3f2fd;">💳</div>
+        <span class="service-label">PAN Card Apply</span>
+      </div>
+      <div class="service-price">
+        <div class="price-dot"></div>
+        <span class="price-amount">₹199 /-</span>
+      </div>
+    </div>
+
+    <div class="service-row">
+      <div class="service-name">
+        <div class="service-icon" style="background:#e8f5e9;">🪪</div>
+        <span class="service-label">Voter Card</span>
+      </div>
+      <div class="service-price">
+        <div class="price-dot"></div>
+        <span class="price-amount">₹150 /-</span>
+      </div>
+    </div>
+
+    <div class="service-row">
+      <div class="service-name">
+        <div class="service-icon" style="background:#fff8e1;">🚗</div>
+        <span class="service-label">Learning License</span>
+      </div>
+      <div class="service-price">
+        <div class="price-dot"></div>
+        <span class="price-amount">₹150 /-</span>
+      </div>
+    </div>
+
+    <div class="service-row">
+      <div class="service-name">
+        <div class="service-icon" style="background:#fce4ec;">📄</div>
+        <span class="service-label">CV / Resume</span>
+      </div>
+      <div class="service-price">
+        <div class="price-dot"></div>
+        <span class="price-amount">₹100 /-</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <div class="footer-brand">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="#0d6e6e"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="#0d6e6e"><path d="M12 2.04C6.5 2.04 2 6.53 2 12.06C2 17.06 5.66 21.21 10.44 21.96V14.96H7.9V12.06H10.44V9.85C10.44 7.34 11.93 5.96 14.22 5.96C15.31 5.96 16.45 6.15 16.45 6.15V8.62H15.19C13.95 8.62 13.56 9.39 13.56 10.18V12.06H16.34L15.89 14.96H13.56V21.96A10 10 0 0 0 22 12.06C22 6.53 17.5 2.04 12 2.04Z"/></svg>
+      <span>@Digital Business</span>
+    </div>
+    <div class="footer-badges">
+      <div class="badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0d6e6e" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Secure
+      </div>
+      <div class="badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0d6e6e" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        Fast
+      </div>
+      <div class="badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0d6e6e" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        Trusted
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
